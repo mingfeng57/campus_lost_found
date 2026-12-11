@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>校园失物招领（共 {{ items|length }} 条）</h1>
+
+{% for i in items %}
+<div class="card">
+    <h2>{{ i.name }}</h2>
+    <p>
+        <span class="tag">{{ '寻物启事' if i.type == 'lost' else '失物招领' }}</span>
+        <span class="tag">{{ i.category }}</span>
+        <span class="tag">{{ i.place }}</span>
+        <span class="tag">{{ i.date }}</span>
+    </p>
+    <p>{{ i.desc }}</p>
+</div>
+{% endfor %}
+{% endblock %}
