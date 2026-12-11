@@ -93,3 +93,23 @@ py app.py
 - 所有改动在各自分支（`feature-wcf` / `feature-wyq`）上完成，禁止直接提交 main
 - 提交信息使用 `feat` / `fix` / `docs` / `merge` 前缀
 - 分支完成后通过 Pull Request 提交，经对方审查后合并
+
+## 常见问题
+
+| 现象 | 原因 | 处理 |
+|---|---|---|
+| `ModuleNotFoundError: No module named 'flask'` | 未安装 Flask | `py -m pip install flask` |
+| `python` 不是内部或外部命令 | 解释器未加入 PATH | 改用 `py` 启动器执行 |
+| `OSError: [Errno 10048] address already in use` | 5002 端口被占用 | 关闭旧进程或改端口 |
+| 首页显示「共 0 条」 | `data/items.json` 语法错误或路径不对 | 用 `json.load` 自检文件，逗号与括号最易出错 |
+| JSON 接口中文显示为 `\u5e7f` | Flask 3 默认转义非 ASCII | `app.json.ensure_ascii = False` |
+| 页面 404 但文件存在 | 模板未放在 `templates/` 下 | 检查目录名与大小写 |
+| `git push` 报 403 | 未被邀请为协作者或未接受邀请 | 仓库 Settings → Collaborators 确认 |
+
+## 后续可扩展
+
+- 引入 SQLite 替代 JSON 文件，支持并发写入
+- 增加图片上传，存放于 `static/uploads/`
+- 增加按地点、时间范围的高级筛选
+- 认领成功后发送通知（短信或邮件）
+
