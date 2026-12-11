@@ -12,7 +12,7 @@
     <p>地点：{{ item.place }}</p>
     <p>日期：{{ item.date }}</p>
     <p>描述：{{ item.desc }}</p>
-    <p>联系方式：{{ item.contact }}</p>
+    <p>联系方式：{% if item.contact|length == 11 %}{{ item.contact[:3] }}****{{ item.contact[-4:] }}{% else %}{{ item.contact }}{% endif %}</p >
 
     {% if item.status == 'claimed' %}
         <p>认领人：{{ item.claimer.name }}（{{ item.claimer.student_id }}）</p>
