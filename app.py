@@ -3,7 +3,7 @@
 import json
 import os
 
-from flask import (Flask, flash, redirect, render_template, request,
+from flask import (Flask, abort, flash, redirect, render_template, request,
                    url_for)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -52,7 +52,7 @@ def detail(item_id):
     items = load_items()
     item = next((i for i in items if i["id"] == item_id), None)
     if item is None:
-        return render_template("404.html"), 404
+        abort(404)
     return render_template("detail.html", item=item)
 
 
@@ -61,7 +61,7 @@ def claim(item_id):
     items = load_items()
     item = next((i for i in items if i["id"] == item_id), None)
     if item is None:
-        return render_template("404.html"), 404
+        abort(404)
 
     if item["status"] == "claimed":
         flash("这条信息已经被认领了，不用重复提交。", "error")
@@ -92,6 +92,11 @@ def claim(item_id):
         return redirect(url_for("detail", item_id=item_id))
 
     return render_template("claim.html", item=item, form=None)
+
+
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template("404.html"), 404
 
 
 @app.route("/api/items")
