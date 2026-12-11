@@ -30,6 +30,7 @@
 <body>
     <nav>中国传媒大学 · 校园失物招领平台
         <a href="{{ url_for('index') }}">失物列表</a>
+        <a href="{{ url_for('publish') }}">发布信息</a>
     </nav>
     <div class="wrap">
         {% with messages = get_flashed_messages(with_categories=true) %}
