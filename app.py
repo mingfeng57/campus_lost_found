@@ -2,6 +2,7 @@
 """校园失物招领平台"""
 import json
 import os
+from datetime import datetime
 
 from flask import (Flask, abort, flash, redirect, render_template, request,
                    url_for)
@@ -36,6 +37,20 @@ def load_items():
 def save_items(items):
     with open(ITEM_FILE, "w", encoding="utf-8") as f:
         json.dump(items, f, ensure_ascii=False, indent=2)
+
+
+def next_id(items):
+    """新记录的编号：现有最大编号加 1"""
+    return max((i["id"] for i in items), default=0) + 1
+
+
+def is_valid_date(value):
+    """日期必须是 YYYY-MM-DD 格式"""
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+        return True
+    except ValueError:
+        return False
 
 
 @app.route("/")
@@ -99,6 +114,58 @@ def claim(item_id):
         return redirect(url_for("detail", item_id=item_id))
 
     return render_template("claim.html", item=item, form=None)
+
+
+@app.route("/publish", methods=["GET", "POST"])
+def publish():
+    if request.method == "POST":
+        form = request.form
+        name = form.get("name", "").strip()
+        item_type = form.get("type", "").strip()
+        category = form.get("category", "").strip()
+        place = form.get("place", "").strip()
+        date = form.get("date", "").strip()
+        contact = form.get("contact", "").strip()
+        desc = form.get("desc", "").strip()
+
+        error = None
+        if not name:
+            error = "请填写物品名称"
+        elif len(name) > 30:
+            error = "物品名称不能超过 30 个字"
+        elif item_type not in ("lost", "found"):
+            error = "请选择信息类型"
+        elif category not in CATEGORIES:
+            error = "请从下拉列表中选择物品类别"
+        elif not place:
+            error = "请填写地点"
+        elif not is_valid_date(date):
+            error = "日期格式应为 YYYY-MM-DD"
+        elif len(contact) != 11 or not contact.isdigit():
+            error = "联系方式应为 11 位手机号"
+
+        if error:
+            flash("发布失败：" + error, "error")
+            return render_template("publish.html", form=form, categories=CATEGORIES)
+
+        items = load_items()
+        items.append({
+            "id": next_id(items),
+            "type": item_type,
+            "name": name,
+            "category": category,
+            "place": place,
+            "date": date,
+            "contact": contact,
+            "desc": desc,
+            "status": "open",
+            "claimer": None,
+        })
+        save_items(items)
+        flash("发布成功，信息已出现在列表最前面。", "success")
+        return redirect(url_for("index"))
+
+    return render_template("publish.html", form=None, categories=CATEGORIES)
 
 
 @app.errorhandler(404)
