@@ -101,6 +101,11 @@ def claim(item_id):
     return render_template("claim.html", item=item, form=None)
 
 
+@app.route("/publish")
+def publish():
+    return render_template("publish.html", form=None, categories=CATEGORIES)
+
+
 @app.errorhandler(404)
 def page_not_found(e):
     return render_template("404.html"), 404
