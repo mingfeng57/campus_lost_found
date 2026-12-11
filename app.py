@@ -12,7 +12,7 @@ ITEM_FILE = os.path.join(BASE_DIR, "data", "items.json")
 app = Flask(__name__)
 app.secret_key = "cuc-lost-found-secret"
 app.json.ensure_ascii = False
-CATEGORIES = ["证件卡片", "电子产品", "生活用品", "学习用品", "其他"]
+CATEGORIES = ["证件卡片", "电子产品", "生活用品", "学习用品", "其他"]  # 用于发布表单下拉与列表筛选
 
 
 def load_items():
