@@ -14,6 +14,13 @@ app.secret_key = "cuc-lost-found-secret"
 app.json.ensure_ascii = False
 CATEGORIES = ["证件卡片", "电子产品", "生活用品", "学习用品", "其他"]  # 用于发布表单下拉与列表筛选
 
+@app.template_filter("mask_phone")
+def mask_phone(value):
+    """联系方式脱敏：11 位手机号只保留前 3 位和后 4 位"""
+    text = str(value or "")
+    if len(text) == 11 and text.isdigit():
+        return text[:3] + "****" + text[-4:]
+    return text
 
 def load_items():
     """读取失物数据；文件不存在或损坏时返回空列表"""
