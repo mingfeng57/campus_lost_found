@@ -20,8 +20,12 @@
     "date": "2026-12-09",
     "contact": "13900002222",
     "desc": "透明卡套，背面贴了动漫贴纸，卡号尾号 3721。",
-    "status": "open",
-    "claimer": null
+    "status": "claimed",
+    "claimer": {
+      "name": "小明",
+      "student_id": "12345678901",
+      "phone": "12345678901"
+    }
   },
   {
     "id": 3,

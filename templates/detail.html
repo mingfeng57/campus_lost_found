@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>{{ item.name }}</h2>
+    <p>
+        <span class="tag">{{ '寻物启事' if item.type == 'lost' else '失物招领' }}</span>
+        <span class="tag">{{ item.category }}</span>
+        <span class="tag {{ 'done' if item.status == 'claimed' else '' }}">
+            {{ '已认领' if item.status == 'claimed' else '待认领' }}
+        </span>
+    </p>
+    <p>地点：{{ item.place }}</p>
+    <p>日期：{{ item.date }}</p>
+    <p>描述：{{ item.desc }}</p>
+    <p>联系方式：{{ item.contact }}</p>
+
+    {% if item.status == 'claimed' %}
+        <p>认领人：{{ item.claimer.name }}（{{ item.claimer.student_id }}）</p>
+    {% else %}
+        <p><a class="btn" href="{{ url_for('claim', item_id=item.id) }}">我要认领</a></p>
+    {% endif %}
+
+    <p><a href="{{ url_for('index') }}">← 返回列表</a></p>
+</div>
+{% endblock %}
