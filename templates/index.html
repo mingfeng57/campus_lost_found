@@ -11,6 +11,16 @@
        href="{{ url_for('index', status='claimed', category=category) }}">已认领</a>
 </div>
 
+<div class="filters">
+    <span class="filters-label">类别：</span>
+    <a class="chip {% if category == 'all' %}on{% endif %}"
+       href="{{ url_for('index', status=status) }}">不限</a>
+    {% for c in categories %}
+    <a class="chip {% if category == c %}on{% endif %}"
+       href="{{ url_for('index', status=status, category=c) }}">{{ c }}</a>
+    {% endfor %}
+</div>
+
 {% for i in items %}
 <div class="card">
     <h2><a href="{{ url_for('detail', item_id=i.id) }}">{{ i.name }}</a></h2>
@@ -23,7 +33,7 @@
         <span class="tag">{{ i.place }}</span>
         <span class="tag">{{ i.date }}</span>
     </p>
-    <p>{{ i.desc }}</p>
+    <p>{{ i.desc[:40] }}{% if i.desc|length > 40 %}…{% endif %}</p>
 </div>
 {% endfor %}
 {% if not items %}
