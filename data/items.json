@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "type": "found",
+    "name": "黑色折叠伞（带小熊挂件）",
+    "category": "生活用品",
+    "place": "一食堂东门台阶",
+    "date": "2026-12-08",
+    "contact": "13800001111",
+    "desc": "伞柄上挂一只棕色小熊，伞面是黑色格纹，已放在一食堂失物柜。",
+    "status": "open",
+    "claimer": null
+  },
+  {
+    "id": 2,
+    "type": "lost",
+    "name": "校园卡（姓李）",
+    "category": "证件卡片",
+    "place": "图书馆二层自习区",
+    "date": "2026-12-09",
+    "contact": "13900002222",
+    "desc": "透明卡套，背面贴了动漫贴纸，卡号尾号 3721。",
+    "status": "open",
+    "claimer": null
+  },
+  {
+    "id": 3,
+    "type": "found",
+    "name": "白色蓝牙耳机充电盒",
+    "category": "电子产品",
+    "place": "综合楼 305 教室",
+    "date": "2026-12-10",
+    "contact": "13700003333",
+    "desc": "课桌抽屉里捡到，盒盖内侧写了一个 Z 字。",
+    "status": "claimed",
+    "claimer": {
+      "name": "张同学",
+      "student_id": "202****3036",
+      "phone": "150****8899"
+    }
+  }
+]
