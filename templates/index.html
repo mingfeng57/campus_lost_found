@@ -2,16 +2,41 @@
 {% block content %}
 <h1>校园失物招领（共 {{ items|length }} 条）</h1>
 
+<div class="filters">
+    <a class="chip {% if status == 'all' %}on{% endif %}"
+       href="{{ url_for('index', category=category) }}">全部</a>
+    <a class="chip {% if status == 'open' %}on{% endif %}"
+       href="{{ url_for('index', status='open', category=category) }}">待认领</a>
+    <a class="chip {% if status == 'claimed' %}on{% endif %}"
+       href="{{ url_for('index', status='claimed', category=category) }}">已认领</a>
+</div>
+
+<div class="filters">
+    <span class="filters-label">类别：</span>
+    <a class="chip {% if category == 'all' %}on{% endif %}"
+       href="{{ url_for('index', status=status) }}">不限</a>
+    {% for c in categories %}
+    <a class="chip {% if category == c %}on{% endif %}"
+       href="{{ url_for('index', status=status, category=c) }}">{{ c }}</a>
+    {% endfor %}
+</div>
+
 {% for i in items %}
 <div class="card">
-    <h2>{{ i.name }}</h2>
+    <h2><a href="{{ url_for('detail', item_id=i.id) }}">{{ i.name }}</a></h2>
     <p>
         <span class="tag">{{ '寻物启事' if i.type == 'lost' else '失物招领' }}</span>
         <span class="tag">{{ i.category }}</span>
+        <span class="tag {{ 'done' if i.status == 'claimed' else '' }}">
+            {{ '已认领' if i.status == 'claimed' else '待认领' }}
+        </span>
         <span class="tag">{{ i.place }}</span>
         <span class="tag">{{ i.date }}</span>
     </p>
-    <p>{{ i.desc }}</p>
+    <p>{{ i.desc[:40] }}{% if i.desc|length > 40 %}…{% endif %}</p>
 </div>
 {% endfor %}
+{% if not items %}
+<div class="card"><p>暂无符合条件的记录，换个筛选条件试试。</p></div>
+{% endif %}
 {% endblock %}
