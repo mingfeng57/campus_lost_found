@@ -94,5 +94,19 @@ def claim(item_id):
     return render_template("claim.html", item=item, form=None)
 
 
+@app.route("/api/items")
+def api_items():
+    items = load_items()
+    status = request.args.get("status")
+    category = request.args.get("category")
+
+    if status in ("open", "claimed"):
+        items = [i for i in items if i["status"] == status]
+    if category in CATEGORIES:
+        items = [i for i in items if i["category"] == category]
+
+    return {"code": 0, "count": len(items), "items": items}
+
+
 if __name__ == "__main__":
     app.run(debug=True, port=5002)
