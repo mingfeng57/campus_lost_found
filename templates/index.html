@@ -2,6 +2,15 @@
 {% block content %}
 <h1>校园失物招领（共 {{ items|length }} 条）</h1>
 
+<div class="filters">
+    <a class="chip {% if status == 'all' %}on{% endif %}"
+       href="{{ url_for('index', category=category) }}">全部</a>
+    <a class="chip {% if status == 'open' %}on{% endif %}"
+       href="{{ url_for('index', status='open', category=category) }}">待认领</a>
+    <a class="chip {% if status == 'claimed' %}on{% endif %}"
+       href="{{ url_for('index', status='claimed', category=category) }}">已认领</a>
+</div>
+
 {% for i in items %}
 <div class="card">
     <h2>{{ i.name }}</h2>
